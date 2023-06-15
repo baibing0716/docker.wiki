@@ -47,9 +47,11 @@ Dock在内核中支持的2种决定性的技术： （1）通过namespace实现�
                                # 重启容器 docker restart 容器ID
 
 （6）进入容器、退出容器（仅仅是退出容器交互终端，不会影响容器的运行）   
-                              # 进入容器 docker attach 容器ID 
+                              # 进入容器 docker attach 容器ID                              进入容器正在执行的终端 不会启动新进程
                  
-                              # 退出容器 docker exec -it 容器ID /bin/bash
+                              # 进入容器 docker exec -it 容器ID /bin/bash                  进入容器开启新的终端 （常用）
+                           
+                              # 优雅退出容器 Ctrl + P + Q               
 
 （7）导入、导出容器           
                             # 导出 docker export 容器ID > 自定义名称.tar
@@ -57,7 +59,26 @@ Dock在内核中支持的2种决定性的技术： （1）通过namespace实现�
                             # 导入（1） docker import   URL/exampleimg.tgz mydir/imagerepo      
                               导入（2） cat docker/ubuntu.tar | docker import -test/ubuntu:v1 
 
-（8）删除容器                #  docker rm -rf 容器ID
+（8）删除容器                #  docker rm -rf 容器ID                             删除所有容器 docker rm -f $(docker ps -aq)
+
+
+（9）将容器内部的文件cp到本地主机    docker cp 容器ID:容器内文件路径  本地主机的目标路径
+
+docker run [可选参数] 镜像名称
+
+--name == "自定义容器名称"         # 自定义镜像名称用来区分运行容器的名称 tomcat1 tomcat2 ...
+-d                                # 后台运行容器
+-it                               # 交互式方式运行容器并进入容器内部
+-p                                # 指定容器的端口
+                                  # (1) -p IP:主机端口:容器端口
+                                  # (2) -p 主机端口:容器端口
+                                  # (3) -p 容器端口
+-P                                # 随机指定容器的端口
+
+docker ps                         # 列出当前正在运行的容器
+docker ps -a                      # 列出当前正在运行的容器 + 运行过的历史容器
+docker ps -数字                   # 列出最近运行几个容器
+docker ps -q                      # 只列出容器ID
 ```
 <hr/>
 
@@ -140,6 +161,17 @@ Dock在内核中支持的2种决定性的技术： （1）通过namespace实现�
     网易：https://hub-mirror.c.163.com/
     阿里云：https://<你的ID>.mirror.aliyuncs.com
     七牛云加速器：https://reg-mirror.qiniu.com
+```
+### 1.7 docker查看日志、元数据、容器内部进程
+```
+(1) 查看运行容器日志
+    docker -tf --tail 数字 容器ID                 # -tf 显示日志  --tail 10 显示最近10条日志
+
+(2) 查看容器的内部进程
+    docker top  容器ID
+
+(3) 查看容器的元数据                              *************很重要******************
+    docker inspect 容器ID
 ```
 # 二、 Docker的高级部分
 ## 2.1 容器联网、容器与容器互联
