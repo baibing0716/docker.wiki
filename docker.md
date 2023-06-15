@@ -28,6 +28,9 @@ Dock在内核中支持的2种决定性的技术： （1）通过namespace实现�
 
 （3）查看所有的容器
      docker ps -a
+
+（4）官方帮助文档 可以查看命令用法、各种工具用法
+     https://docs.docker.com/reference/
 ```
 ### 1.4 docker的容器命令
 ```
