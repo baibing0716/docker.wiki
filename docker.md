@@ -200,7 +200,7 @@ sudo docker logs 容器名           # 获取容器的最后几条日志  sudo d
 容器联网、容器互联的意义：一个容器可以使用另一个或多个其它容器提供的功能，这样可以构成一个微服务；
                         且功能最小化的隔离（容器就是一个个很小模子、容器联网组成一个模具）
 
-访问容器手段： 通过网络端口来访问在docker服务内的容器（Port）
+主机访问容器手段： 通过网络端口来访问在docker服务内的容器（Port）
 
 指定docker服务内的容器的端口： （1） -P 容器内部端口随机映射到主机端口  【容器端口map 随机 主机端口】    
 
@@ -217,11 +217,47 @@ sudo docker logs 容器名           # 获取容器的最后几条日志  sudo d
 ```
 ### 2.1.2 容器互联的手段
 ```
-容器互联的手段： (1) 端口映射  （2）网络
+容器互联的手段： (1) 端口映射--主机和容器通信  （2）网络---容器和容器通信
 
 容器互联： A容器、B容器共享连接信息； 连接会创建一个【父子关系】，【父容器】可以看到【子容器】信息
 
-容器命名：
+容器命名： docker run -d -P --name runoob training/webapp python app.py       （--name给容器重命名）
+
+          docker ps -l (查看容器名称等信息)
+-----------------------------------------------------------------------------------------------------
+（1）创建一个新的docker网络                    docker network create -d bridge test-net      【-d指定网络类型 bridge、overlay】
+
+（2）运行一个容器连接到新建的名称为test-net     docker run -itd --name test1 --network test-net ubuntu /bin/bash 【容器名称test1】
+
+     运行另一个容器连接到新建的名称为test-net   docker run -itd --name test2 --network test-net ubuntu /bin/bash 【容器名称test2】
+
+（3）验证两个容器网络互通 【test1】ping【test2】的IP即可
+```
+### 2.1.3 单个容器和所有容器的DNS设置
+```
+======设置所有容器的DNS
+(1) 设置所有容器的DNS  vim /etc/docker/daemon.json 增加如下字符
+
+{
+  "dns" : [
+    "114.114.114.114",
+    "8.8.8.8"
+  ]
+}
+(2) 重启docker服务 service docker restart  
+
+(3) 验证DNS是否设置成功   docker run -it --rm  ubuntu  cat etc/resolv.conf                 
+
+======设置单个容器的DNS
+docker run -it --rm -h host_ubuntu  --dns=114.114.114.114 --dns-search=test.com ubuntu
+
+--rm：容器退出时自动清理容器内部的文件系统。
+
+-h HOSTNAME 或者 --hostname=HOSTNAME： 设定容器的主机名，它会被写到容器内的 /etc/hostname 和 /etc/hosts。
+
+--dns=IP_ADDRESS： 添加 DNS 服务器到容器的 /etc/resolv.conf 中，让容器用这个服务器来解析所有不在 /etc/hosts 中的主机名。
+
+--dns-search=DOMAIN： 设定容器的搜索域，当设定搜索域为 .example.com 时，在搜索一个名为 host 的主机时，DNS 不仅搜索 host，还会搜索 host.example.com。
 ```
 ## 2.2 DockFile
 
