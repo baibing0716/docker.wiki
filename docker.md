@@ -195,11 +195,34 @@ sudo docker logs 容器名           # 获取容器的最后几条日志  sudo d
 ```
 # 二、 Docker的高级部分
 ## 2.1 容器联网、容器与容器互联
+### 2.1.1 容器互联的前言
 ```
 容器联网、容器互联的意义：一个容器可以使用另一个或多个其它容器提供的功能，这样可以构成一个微服务；
                         且功能最小化的隔离（容器就是一个个很小模子、容器联网组成一个模具）
-```
 
+访问容器手段： 通过网络端口来访问在docker服务内的容器（Port）
+
+指定docker服务内的容器的端口： （1） -P 容器内部端口随机映射到主机端口  【容器端口map 随机 主机端口】    
+
+                              （2） -p 容器内部端口映射到指定主机端口  【容器端口map 指定 主机端口】
+
+（1）端口指定：    docker run -d -p 6000:5000 training/webapp python app.py                【主机上该服务的端口为5000，默认协议TCP】
+
+（2）IP+端口：     docker run -d -p 127.0.0.1:6000:5000 training/webapp python app.py
+
+（3）IP+端口+协议：docker run -d -p 127.0.0.1:6000:5000/udp training/webapp python app.py
+
+
+查看特定端口的绑定： docker port adoring_stonebraker 5000       
+```
+### 2.1.2 容器互联的手段
+```
+容器互联的手段： (1) 端口映射  （2）网络
+
+容器互联： A容器、B容器共享连接信息； 连接会创建一个【父子关系】，【父容器】可以看到【子容器】信息
+
+容器命名：
+```
 ## 2.2 DockFile
 
 ## 2.3 Docker工具之 Docker Compose
