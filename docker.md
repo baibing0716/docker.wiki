@@ -18,6 +18,9 @@ Docker：虚拟粒度小  不会打包kernel
 Dock在内核中支持的2种决定性的技术： （1）通过namespace实现资源的隔离        （2）通过control group实现了资源的限制
 ```
 ### 1.2 docker架构
+```
+基于golang的语言开发，本质就是一个docker服务；
+```
 ### 1.3 docker的帮助命令
 ```
 （1）查看docker支持所有命令
@@ -27,7 +30,7 @@ Dock在内核中支持的2种决定性的技术： （1）通过namespace实现�
      docker cmd --help             # 如：docker stats --help
 
 （3）查看所有的容器
-     docker ps -a
+     docker ps -a                  # docker ps -l （查看最后一次运行的容器）
 
 （4）官方帮助文档 可以查看命令用法、各种工具用法
      https://docs.docker.com/reference/
@@ -79,6 +82,9 @@ docker ps                         # 列出当前正在运行的容器
 docker ps -a                      # 列出当前正在运行的容器 + 运行过的历史容器
 docker ps -数字                   # 列出最近运行几个容器
 docker ps -q                      # 只列出容器ID
+
+(10) 获取容器日志
+sudo docker logs 容器名           # 获取容器的最后几条日志  sudo docker -f 容器名 
 ```
 <hr/>
 
@@ -114,6 +120,10 @@ docker ps -q                      # 只列出容器ID
 
 （4）删除镜像                             # dock rmi 镜像名称
 
+     删除所有镜像                         sudo docker rmi $(docker images | grep none | awk '{print $3}' | sort -r)
+
+     删除为none的镜像                     sudo docker images --no-trunc| grep none | awk '{print $3}' | xargs -r docker rmi
+
 （5）创建镜像
 
            （a）本地自己创建的镜像中更新镜像，获取新的镜像，并提交该镜像【从远程仓库的镜像无法满足情况下】
@@ -129,9 +139,15 @@ docker ps -q                      # 只列出容器ID
 
             (IV) 对更改的容器进行提交成为新的镜像        docker commit -m = "镜像描述信息" -a = "镜像作者"  被提交容器ID 新的镜像名称
 
-（6）设置镜像标签                         # docker tag 镜像ID 【用户名称/】Repo:Tag
+ (6) 保存镜像 然后加载新的镜像
 
-（7）构建镜像----着重以dockfile构建
+   sudo docker save 镜像名 > /home/新镜像名.tar
+
+   sudo docker load < /home/自定义镜像
+
+（7）设置镜像标签                         # docker tag 镜像ID 【用户名称/】Repo:Tag
+
+（8）构建镜像----着重以dockfile构建
 
             （I）查看dockfile            # cat Dockfile
 
@@ -216,4 +232,16 @@ Docker Swarm：容器集群管理、编排工具，目前最成熟的容器集�
               服务模式：     （1） replicated services               按照自定义规则在各个worker节点上运行指定任务的个数
 
                              (2)  global services                   每个工作节点上运行一个任务
+```
+# 三、整个docker服务CMD
+```
+// shell 命令
+
+（1） 启动docker         service docker start或systemctl start docker  (必须以root权限执行)         
+
+（2） 停止docker         service docker stop 或systemctl stop  docker (restart、reload等)
+
+ (3)  查看docker服务状态 docker stats(查看docker守护进程是否在运行)
+
+（4） 查看docker相关信息 docker info
 ```
