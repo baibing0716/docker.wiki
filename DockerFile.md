@@ -90,4 +90,9 @@ ENTRYPOINT ["/usr/sbin/nginx", "-g", "daemon off;"]# 构建容器之后，仍需
     VOLUME  /V1                                        # 向容器中添加名为 V1硬盘
 
     VOLUME ["/F", "/Z"]                                # 同时向容器中添加 F、Z硬盘
+--------------------------------------------------------------------------------------------------------------------------------------------------
+(8) 给容器的运行配置环境变量
+ENV JAVA_HOME=/usr/local/java/jdk1.8.0_151
+ENV CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
+ENV PATH=$JAVA_HOME/bin:$PATH
 ```
