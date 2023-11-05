@@ -24,6 +24,8 @@ Dock在内核中支持的2种决定性的技术： （1）通过namespace实现�
 ### 1.2 docker架构
 ```
 基于golang的语言开发，本质就是一个docker服务；
+
+docker本质是通过HTTP请求访问server端进行操作，详情用docker info来查看
 ```
 ### 1.3 docker的帮助命令
 ```
